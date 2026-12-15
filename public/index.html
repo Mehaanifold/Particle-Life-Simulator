@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Particle Life</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<svg width="36" height="36" viewBox="0 0 36 36" fill="#72f4cc" aria-hidden="true"><g stroke="#72f4cc" stroke-width="1.7" fill="none"><ellipse cx="18" cy="18" rx="17" ry="7" transform="rotate(-40 18 18)"/><ellipse cx="18" cy="18" rx="17" ry="7" transform="rotate(40 18 18)"/></g><circle cx="18" cy="18" r="3"/><circle cx="30" cy="9" r="3"/></svg>
+<h1>Particle Life</h1>
+<small id="fps">Starting</small>
+<button id="pause" class="accent" title="Pause or play (Space)"></button>
+<button id="reset" title="Restart particles" data-icon="reset"><span>Restart</span></button>
+<button id="toggle" title="Toggle controls" data-icon="settings"></button>
+</header>
+<main>
+<canvas aria-label="Particle simulation. Hold or drag to use the selected force."></canvas>
+<div class="stats"><b id="population"></b> particles <i></i> <b id="species"></b> types</div>
+<div class="dock">
+<div>Hold and drag to interact</div>
+<nav><button data-icon="attract" class="active">Attract</button><button data-icon="repel">Repel</button><button data-icon="swirl">Swirl</button></nav>
+</div>
+</main>
+<aside>
+<section>
+<h2>Simulation <button id="close" aria-label="Close controls">×</button></h2>
+<label>Preset<select id="preset"><option>Galaxies</option><option>Cells</option><option>Chase</option><option>Crystal</option><option>Chaos</option><option disabled>Custom</option></select></label>
+<div id="setup"></div>
+</section>
+<section>
+<h2>Interaction rules<button id="shuffle" data-icon="shuffle">Randomize</button></h2>
+<p>Choose a cell to edit how the row reacts to the column.</p>
+<div id="matrix"></div>
+<div class="legend">Repel <div></div> Attract</div>
+<div id="rule"></div>
+</section>
+<section><h2>Physics</h2><div id="physics"></div>
+<label>Wrap edges<input id="wrap" type="checkbox" checked></label>
+<label>Motion trails<input id="trail" type="checkbox"></label>
+</section>
+</aside>
+<script src="engine.js"></script><script src="app.js"></script>
+</body></html>
